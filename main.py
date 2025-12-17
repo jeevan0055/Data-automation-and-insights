@@ -48,6 +48,14 @@ def generate_report(df):
     report_lines.append("4. Placed Students Without Salary:")
     logic_errors = check_placement_salary_logic(df)
     report_lines.append(logic_errors.to_string() if not logic_errors.empty else "None")
+    report_lines.append("\nConclusion:")
+    report_lines.append(
+        "The analysis indicates data quality issues that should be resolved "
+        "before using the dataset for analytics or dashboarding purposes. "
+        "Addressing missing values, invalid CGPA ranges, and placement–salary "
+        "inconsistencies will improve decision reliability."
+    )
+
 
     return "\n".join(report_lines)
 
